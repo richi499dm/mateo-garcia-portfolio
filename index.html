@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATEO GARCÍA</title>
+    
+    <link rel="icon" type="image/png" href="favicon/icono.png">
+
+    <style>
+        @font-face {
+            font-family: 'MiFuente';
+            src: url('fonts/MiFuente.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap; 
+        }
+
+        @font-face {
+            font-family: 'MiFuente_02';
+            src: url('fonts/MiFuente_02.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap; 
+        }
+
+        :root {
+            --padding-lateral: 1rem; 
+            --color-fondo: #ffffff;
+            --color-texto: #000000;
+            --color-overlay: #dddddd; 
+            --fuente-principal: 'MiFuente', Helvetica, Arial, sans-serif;
+            --fuente-cuerpo: 'MiFuente_02', Helvetica, Arial, sans-serif;
+            --altura-header: 3.0rem;
+            --altura-footer: 3.5rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--fuente-principal);
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            height: 100vh;
+            overflow: hidden; 
+        }
+
+        .contenedor-pagina {
+            height: 100vh;
+            overflow-y: auto; 
+            overflow-x: hidden;
+            scroll-behavior: smooth; 
+            scrollbar-width: none; 
+            -ms-overflow-style: none;
+        }
+        
+        .contenedor-pagina::-webkit-scrollbar {
+            display: none;
+        }
+
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem var(--padding-lateral);
+            background-color: transparent; 
+            z-index: 10; 
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr; 
+            align-items: center;
+        }
+
+        .header-item {
+            font-family: var(--fuente-principal);
+            font-size: 0.75rem;
+            font-weight: 400; 
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: color 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+            display: inline-block; 
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .header-item:hover {
+            opacity: 0.6;
+        }
+
+        @keyframes parpadeo {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.1; }
+        }
+
+        .header-item.activo-btn {
+            color: #fafafa; 
+            animation: parpadeo 1s infinite ease-in-out;
+            opacity: 1 !important;
+        }
+
+        .header-item:active {
+            color: #fafafa;
+            animation: parpadeo 1s infinite ease-in-out;
+        }
+
+        .header-item-izq { justify-self: start; }
+        .header-item-centro { 
+            justify-self: center;
+            transform: translateX(-200px); 
+        }
+        .header-item-der { justify-self: end; }
+
+        .about-section {
+            position: absolute;
+            top: var(--altura-header);
+            left: 0;
+            width: 100%;
+            max-height: calc(50vh - var(--altura-header));
+            background-color: transparent; 
+            z-index: 8; 
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease;
+            padding: 0 var(--padding-lateral) 1rem var(--padding-lateral);
+            overflow-y: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .about-section::-webkit-scrollbar { display: none; }
+
+        .about-section.activo {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .about-texto {
+            font-family: var(--fuente-principal);
+            max-width: 800px;
+            font-size: 0.7rem;
+            line-height: 1.2;
+            text-align: left;
+            color: #666666;
+            margin-top: -0.1rem; 
+        }
+
+        .about-texto p { 
+            font-family: var(--fuente-principal) !important;
+            margin-bottom: 1rem; 
+        }
+
+        .contacto-section {
+            position: absolute;
+            bottom: var(--altura-footer);
+            left: 0;
+            width: 100%;
+            background-color: transparent; 
+            z-index: 8; 
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease;
+            padding: 1rem var(--padding-lateral);
+            text-align: left;
+            font-family: var(--fuente-cuerpo);
+        }
+
+        .contacto-section.activo {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .contacto-texto {
+            font-family: var(--fuente-cuerpo);
+            max-width: 800px;
+            font-size: 0.7rem;
+            line-height: 1.2;
+            text-align: left;
+            color: #666666;
+        }
+
+        .contacto-texto p { margin-bottom: 0.2rem; }
+
+        /* =========================================
+           GALERÍA CON SCROLL Y GAP EQUITATIVO
+           ========================================= */
+        .pantalla-galeria {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .site-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 0 var(--padding-lateral);
+            margin-top: 3rem; 
+            margin-bottom: 3rem; 
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            cursor: grab;
+        }
+
+        .site-main.arrastrando {
+            cursor: grabbing;
+            scroll-behavior: auto;
+        }
+
+        .site-main::-webkit-scrollbar { display: none; }
+
+        .galeria {
+            display: flex;
+            /* ELIMINADO EL GAP GLOBAL PARA CONTROL ABSOLUTO */
+            gap: 0; 
+            padding: 0 2vw;
+            height: 30vh; 
+            align-items: center;
+            flex-shrink: 0;
+            scroll-behavior: auto; 
+        }
+
+        .obra {
+            height: 100%;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: transform 0.4s ease, filter 0.4s ease;
+            position: relative;
+            will-change: transform;
+            
+            /* MARGEN INDIVIDUAL: Aquí controlamos el gap exacto */
+            margin-right: 8vw; 
+        }
+
+        /* Eliminamos el margen de la última foto para que no quede un hueco al final */
+        .obra:last-child {
+            margin-right: 0;
+        }
+
+        .obra img {
+            height: 100%;
+            width: auto;
+            object-fit: cover;
+            display: block;
+            box-shadow: none; 
+            pointer-events: none;
+        }
+
+        .obra:hover {
+            transform: scale(1.02);
+            filter: brightness(0.95);
+        }
+
+        .obra:nth-child(1)  { aspect-ratio: 3 / 4; }
+        .obra:nth-child(2)  { aspect-ratio: 1 / 1; }
+        .obra:nth-child(3)  { aspect-ratio: 4 / 3; }
+        .obra:nth-child(4)  { aspect-ratio: 3 / 4; }
+        .obra:nth-child(5)  { aspect-ratio: 1 / 1; }
+        .obra:nth-child(6)  { aspect-ratio: 4 / 5; }
+        .obra:nth-child(7)  { aspect-ratio: 1 / 1; }
+        .obra:nth-child(8)  { aspect-ratio: 3 / 4; }
+        .obra:nth-child(9)  { aspect-ratio: 4 / 3; }
+        .obra:nth-child(10) { aspect-ratio: 1 / 1; }
+        .obra:nth-child(11) { aspect-ratio: 3 / 4; }
+        .obra:nth-child(12) { aspect-ratio: 4 / 5; }
+        .obra:nth-child(13) { aspect-ratio: 1 / 1; }
+        .obra:nth-child(14) { aspect-ratio: 4 / 3; }
+
+        .site-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem var(--padding-lateral);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: transparent; 
+            z-index: 10; 
+            height: var(--altura-footer);
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .footer-item {
+            font-size: 0.65rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #666666; 
+        }
+
+        .footer-item a {
+            font-family: var(--fuente-cuerpo); 
+            color: inherit; 
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+
+        .footer-item a:hover { opacity: 0.6; }
+
+        .footer-copyright {
+            font-family: var(--fuente-cuerpo);
+        }
+
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-overlay); 
+            z-index: 5; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            cursor: pointer; 
+        }
+
+        .lightbox.activo {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-contenido {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            padding: 5rem var(--padding-lateral); 
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            box-shadow: none; 
+            transform: scale(0.95);
+            transition: transform 0.4s ease;
+            cursor: default; 
+        }
+
+        .lightbox.activo img { transform: scale(1); }
+
+        @media (max-width: 768px) {
+            :root {
+                --padding-lateral: 0.75rem; 
+                --altura-header: 3rem;
+                --altura-footer: 3rem;
+            }
+
+            .site-header { padding: 0.75rem var(--padding-lateral); }
+            .header-item { font-size: 1.25rem; }
+            .header-item-centro { transform: translateX(0); }
+
+            .site-main {
+                margin-top: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .galeria {
+                height: 25vh; 
+            }
+
+            /* Reducimos el margen en móvil */
+            .obra {
+                margin-right: 12vw;
+            }
+
+            .site-footer { padding: 0.75rem var(--padding-lateral); }
+            .footer-item { font-size: 1.20rem; letter-spacing: 0.02em; }
+            .lightbox-contenido { padding: 4rem var(--padding-lateral); }
+
+            .about-section { max-height: calc(60vh - var(--altura-header)); }
+            .about-texto { font-size: 1.05rem; }
+            .contacto-section { padding: 1rem var(--padding-lateral); }
+            .contacto-texto { font-size: 1.05rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-item header-item-izq" id="btn-home">MATEO GARCÍA</div>
+        <div class="header-item header-item-centro" id="btn-about">ABOUT</div>
+        <a href="proyecto1.html" class="header-item header-item-der" id="btn-exposiciones">EXPOSICIONES</a>
+    </header>
+
+    <div class="contenedor-pagina" id="contenedor-pagina">
+        
+        <section class="about-section" id="seccion-about">
+            <div class="about-texto">
+                <p>Nací el 13 de diciembre de 2002 en Oviedo, ciudad donde crecí y comencé mi formación artística. En 2020 cursé Art and Design y los exámenes A Level de Cambridge. Posteriormente, estudié el Grado en Maestro en Educación Primaria con mención en Lengua Inglesa en la Universidad de Oviedo (2020-2024), ampliando mi formación durante un año académico en Western Carolina University (Estados Unidos) gracias a una beca. A mi regreso, inicié el Máster en Mercado del Arte y Empresas Relacionadas en la Universidad Nebrija, en Madrid, acercándome de nuevo a mi vocación artística.</p>
+                
+                <p>Mi práctica artística parte de la observación y reflexión sobre lo cotidiano, explorando cómo pequeños gestos, interacciones y cambios en el entorno pueden desencadenar procesos emocionales y perceptivos. A través de la abstracción, transformo estos estímulos en formas, volúmenes y tensiones visuales que buscan trascender la representación literal y generar nuevas lecturas sobre la relación entre el individuo y su entorno. Aunque mi vínculo con el arte se remonta a mi formación académica y a proyectos personales desarrollados de manera autodidacta, considero que mi trayectoria como artista plástico comenzó en septiembre. En noviembre presenté mi primera exposición individual en Grupo Reverso y actualmente preparo Las Formas del Hábito, mi primera exposición institucional, que tendrá lugar en la Fundación Cultural de Las Rozas el 24 de enero de 2025.</p>
+            </div>
+        </section>
+
+        <section class="contacto-section" id="seccion-contacto">
+            <div class="contacto-texto">
+                <p>@mteogrcia</p>
+                <p>(34) 685 186 959</p>
+                <p>info@mateogm.com</p>
+            </div>
+        </section>
+
+        <div class="pantalla-galeria">
+            <main class="site-main" id="contenedor-scroll">
+                <div class="galeria" id="galeria-original">
+                    <figure class="obra" data-src="images/01/01.webp">
+                        <img src="images/01/01.webp" alt="Obra abstracta 1">
+                    </figure>
+                    <figure class="obra" data-src="images/01/02.webp">
+                        <img src="images/01/02.webp" alt="Obra abstracta 2">
+                    </figure>
+                    <figure class="obra" data-src="images/01/03.webp">
+                        <img src="images/01/03.webp" alt="Obra abstracta 3">
+                    </figure>
+                    <figure class="obra" data-src="images/01/04.webp">
+                        <img src="images/01/04.webp" alt="Obra abstracta 4">
+                    </figure>
+                    <figure class="obra" data-src="images/01/05.webp">
+                        <img src="images/01/05.webp" alt="Obra abstracta 5">
+                    </figure>
+                    <figure class="obra" data-src="images/01/06.webp">
+                        <img src="images/01/06.webp" alt="Obra abstracta 6">
+                    </figure>
+                    <figure class="obra" data-src="images/01/07.webp">
+                        <img src="images/01/07.webp" alt="Obra abstracta 7">
+                    </figure>
+                    <figure class="obra" data-src="images/01/08.webp">
+                        <img src="images/01/08.webp" alt="Obra abstracta 8">
+                    </figure>
+                   
+                    <figure class="obra" data-src="images/01/11.webp">
+                    <img src="images/01/11.webp" alt="Obra abstracta 11">
+                    </figure>
+
+                    </figure>
+                    <figure class="obra" data-src="images/01/10.webp">
+                        <img src="images/01/10.webp" alt="Obra abstracta 10">
+                    </figure>
+                    
+                    <figure class="obra" data-src="images/01/12.webp">
+                        <img src="images/01/12.webp" alt="Obra abstracta 12">
+                    </figure>
+                    <figure class="obra" data-src="images/01/13.webp">
+                        <img src="images/01/13.webp" alt="Obra abstracta 13">
+                    </figure>
+                    <figure class="obra" data-src="images/01/14.webp">
+                        <img src="images/01/14.webp" alt="Obra abstracta 14">
+                    </figure>
+                </div>
+            </main>
+        </div>
+
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-item"><a href="#" id="btn-contacto">CONTACT</a></div>
+        <div class="footer-item footer-copyright">© ALL RIGHT RESERVED</div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="lightbox-contenido">
+            <img src="" alt="Imagen ampliada" id="imagen-lightbox">
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const contenedorPagina = document.getElementById('contenedor-pagina');
+            const obras = document.querySelectorAll('.obra');
+            const lightbox = document.getElementById('lightbox');
+            const imagenLightbox = document.getElementById('imagen-lightbox');
+
+            const abrirLightbox = (src) => {
+                imagenLightbox.src = src;
+                lightbox.classList.add('activo');
+                lightbox.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const cerrarLightbox = () => {
+                lightbox.classList.remove('activo');
+                lightbox.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                setTimeout(() => { imagenLightbox.src = ''; }, 400);
+            };
+
+            const btnHome = document.getElementById('btn-home');
+            const btnAbout = document.getElementById('btn-about');
+            const seccionAbout = document.getElementById('seccion-about');
+            const seccionContacto = document.getElementById('seccion-contacto');
+            const btnContacto = document.getElementById('btn-contacto');
+
+            const resetearBotones = () => {
+                btnHome.classList.remove('activo-btn');
+                btnAbout.classList.remove('activo-btn');
+            };
+
+            btnAbout.addEventListener('click', () => {
+                const estaActivo = btnAbout.classList.contains('activo-btn');
+                resetearBotones();
+                seccionContacto.classList.remove('activo');
+                contenedorPagina.scrollTo({ top: 0, behavior: 'smooth' });
+
+                if (estaActivo) {
+                    seccionAbout.classList.remove('activo');
+                } else {
+                    seccionAbout.classList.add('activo');
+                    btnAbout.classList.add('activo-btn');
+                }
+            });
+
+            btnHome.addEventListener('click', () => {
+                resetearBotones();
+                seccionAbout.classList.remove('activo');
+                seccionContacto.classList.remove('activo');
+                contenedorPagina.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            btnContacto.addEventListener('click', (e) => {
+                e.preventDefault();
+                const estaActivo = seccionContacto.classList.contains('activo');
+                seccionAbout.classList.remove('activo');
+                resetearBotones();
+                contenedorPagina.scrollTo({ top: 0, behavior: 'smooth' });
+
+                if (estaActivo) {
+                    seccionContacto.classList.remove('activo');
+                } else {
+                    seccionContacto.classList.add('activo');
+                }
+            });
+
+            const contenedorScroll = document.getElementById('contenedor-scroll');
+
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+            let isDragging = false;
+
+            contenedorScroll.addEventListener('mousedown', (e) => {
+                isDown = true;
+                contenedorScroll.classList.add('arrastrando');
+                startX = e.pageX - contenedorScroll.offsetLeft;
+                scrollLeft = contenedorScroll.scrollLeft;
+                isDragging = false;
+            });
+
+            contenedorScroll.addEventListener('mouseleave', () => {
+                isDown = false;
+                contenedorScroll.classList.remove('arrastrando');
+            });
+
+            contenedorScroll.addEventListener('mouseup', () => {
+                isDown = false;
+                contenedorScroll.classList.remove('arrastrando');
+            });
+
+            contenedorScroll.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - contenedorScroll.offsetLeft;
+                const walk = (x - startX) * 2;
+                
+                if (Math.abs(walk) > 5) {
+                    isDragging = true;
+                }
+                
+                contenedorScroll.scrollLeft = scrollLeft - walk;
+            });
+
+            obras.forEach(obra => {
+                obra.addEventListener('click', () => {
+                    if (isDragging) return;
+                    const srcAltaResolucion = obra.getAttribute('data-src');
+                    if (srcAltaResolucion) abrirLightbox(srcAltaResolucion);
+                });
+            });
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target !== imagenLightbox) {
+                    cerrarLightbox();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox.classList.contains('activo')) {
+                    cerrarLightbox();
+                }
+            });
+
+            contenedorScroll.querySelectorAll('img').forEach(img => {
+                img.addEventListener('dragstart', (e) => e.preventDefault());
+            });
+        });
+    </script>
+</body>
+</html>

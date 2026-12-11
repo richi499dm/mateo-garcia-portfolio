@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATEO GARCÍA | Exposiciones</title>
+    
+    <link rel="icon" type="image/png" href="favicon/icono.png">
+
+    <style>
+        @font-face {
+            font-family: 'MiFuente';
+            src: url('fonts/MiFuente.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap; 
+        }
+
+        @font-face {
+            font-family: 'MiFuente_02';
+            src: url('fonts/MiFuente_02.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap; 
+        }
+
+        :root {
+            --padding-lateral: 1rem; 
+            --color-fondo: #ffffff; 
+            --color-texto: #000000;
+            --color-overlay: #ffffff; 
+            --fuente-principal: 'MiFuente', Helvetica, Arial, sans-serif;
+            --fuente-cuerpo: 'MiFuente_02', Helvetica, Arial, sans-serif;
+            --altura-header: 3.5rem;
+            --altura-footer: 3.5rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--fuente-principal);
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            height: 100vh;
+            overflow: hidden; 
+        }
+
+        .contenedor-pagina {
+            height: 100vh;
+            overflow-y: hidden; 
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* =========================================
+           HEADER
+           ========================================= */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem var(--padding-lateral);
+            background-color: var(--color-fondo); 
+            z-index: 10; 
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Cambiado a 2 columnas porque solo quedan 2 botones */
+            align-items: center;
+        }
+
+        .header-item {
+            font-family: var(--fuente-principal);
+            font-size: 0.75rem;
+            font-weight: 400; 
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: color 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+            display: inline-block; 
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .header-item:hover {
+            opacity: 0.6;
+        }
+
+        @keyframes parpadeo {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.1; }
+        }
+
+        .header-item.activo-btn {
+            color: #fafafa; 
+            animation: parpadeo 1s infinite ease-in-out;
+            opacity: 1 !important;
+        }
+
+        .header-item:active {
+            color: #fafafa;
+            animation: parpadeo 1s infinite ease-in-out;
+        }
+
+        .header-item-izq { justify-self: start; }
+        .header-item-der { justify-self: end; }
+
+        /* =========================================
+           SECCIÓN ABOUT (SIEMPRE VISIBLE)
+           ========================================= */
+        .about-section {
+            position: absolute;
+            top: var(--altura-header); 
+            left: 0;
+            width: 100%;
+            max-height: calc(50vh - var(--altura-header));
+            background-color: transparent; 
+            z-index: 8; 
+            
+            padding: 0 var(--padding-lateral) 1rem var(--padding-lateral);
+            overflow-y: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .about-section::-webkit-scrollbar { display: none; }
+
+        .about-texto {
+            font-family: var(--fuente-principal);
+            max-width: 800px;
+            font-size: 0.7rem;
+            line-height: 1.2;
+            text-align: left;
+            color: #666666;
+        }
+
+        .about-texto p { margin-bottom: 1rem; }
+
+        /* =========================================
+           SECCIÓN DE INFORMACIÓN (SIEMPRE VISIBLE)
+           ========================================= */
+        .exposiciones-section {
+            position: absolute;
+            top: var(--altura-header); 
+            right: var(--padding-lateral);
+            width: 300px; 
+            background-color: transparent; 
+            z-index: 8; 
+            
+            padding: 1rem 0; 
+            text-align: right; 
+            font-family: var(--fuente-principal);
+            color: #666666;
+        }
+
+        .exposiciones-texto {
+            max-width: 100%;
+            font-size: 0.7rem;
+            line-height: 1.2;
+            margin-bottom: 1rem; 
+        }
+
+        .exposiciones-texto p { margin-bottom: 0.2rem; }
+
+        .botones-accion {
+            display: flex;
+            justify-content: flex-end; 
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .btn-enlace {
+            font-family: var(--fuente-principal); 
+            font-size: 0.7rem;
+            font-weight: 400;
+            text-transform: none;
+            color: inherit; 
+            text-decoration: underline; 
+            text-underline-offset: 2px; 
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-enlace:hover {
+            opacity: 0.6;
+        }
+
+        /* =========================================
+           RESTO DE ESTILOS (Texto fijo y Galería)
+           ========================================= */
+        .pantalla-exposiciones {
+            height: 100vh; 
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: flex-end; 
+            padding-top: calc(var(--altura-header) + 25vh); 
+            padding-bottom: 0; 
+        }
+
+        .exposiciones-scroll {
+            width: 100%;
+            display: flex;
+            align-items: flex-end; 
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 0;
+            height: 100%; 
+            cursor: grab;
+            margin-bottom: 5vh; 
+        }
+
+        .exposiciones-scroll.arrastrando {
+            cursor: grabbing;
+            scroll-behavior: auto; 
+        }
+
+        .exposiciones-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .exposiciones-galeria {
+            display: flex;
+            gap: 1vw; 
+            padding: 0 var(--padding-lateral); 
+            height: 60vh; 
+            align-items: flex-end;
+            flex-shrink: 0;
+        }
+
+        .exposicion-item {
+            height: 100%;
+            flex-shrink: 0;
+            cursor: pointer; 
+        }
+
+        .exposicion-item img {
+            height: 100%;
+            width: auto;
+            object-fit: cover;
+            display: block;
+            box-shadow: none;
+            pointer-events: none; 
+        }
+
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-overlay); 
+            z-index: 100; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            cursor: pointer; 
+        }
+
+        .lightbox.activo {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-contenido {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            padding: 5rem var(--padding-lateral); 
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            box-shadow: none; 
+            transform: scale(0.95);
+            transition: transform 0.4s ease;
+            cursor: default; 
+        }
+
+        .lightbox.activo img { transform: scale(1); }
+
+        /* =========================================
+           RESPONSIVE (MÓVIL)
+           ========================================= */
+        @media (max-width: 768px) {
+            :root {
+                --padding-lateral: 0.75rem; 
+                --altura-header: 3rem;
+                --altura-footer: 3rem;
+            }
+
+            .site-header { padding: 0.75rem var(--padding-lateral); }
+            .header-item { font-size: 1.35rem; }
+            
+            /* SECCIÓN DE EXPOSICIONES EN MÓVIL */
+            .exposiciones-section { 
+                max-height: none; 
+                width: 100%; 
+                right: auto; 
+                left: 0; 
+                text-align: left; 
+                padding-left: var(--padding-lateral); 
+                top: calc(var(--altura-header) + 22vh); 
+            }
+
+            .exposiciones-texto { font-size: 1.15rem; }
+            .btn-enlace { font-size: 1.15rem; margin-top: -0.5vh; }
+
+            .botones-accion {
+                justify-content: flex-start;
+            }
+
+            /* SECCIÓN ABOUT EN MÓVIL (SIEMPRE VISIBLE) */
+            .about-section { 
+                top: calc(var(--altura-header) + 35vh); 
+                max-height: calc(60vh - var(--altura-header)); 
+                z-index: 7;
+            }
+
+            .about-texto { 
+                font-size: 1.10rem; 
+            }
+
+            .pantalla-exposiciones {
+                padding-top: calc(var(--altura-header) + 55vh);
+                padding-bottom: 4vh; 
+            }
+
+            .exposiciones-galeria {
+                gap: 4vw; 
+                height: 45vh; 
+                padding: 0 var(--padding-lateral); 
+            }
+
+            .exposicion-item {
+                width: auto; 
+                height: 100%; 
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .exposicion-item img {
+                object-fit: contain; 
+                width: 100%;
+                height: 100%;
+            }
+            
+            .lightbox-contenido { padding: 4rem var(--padding-lateral); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <a href="index.html" class="header-item header-item-izq" id="btn-home">MATEO GARCÍA</a>
+        <div class="header-item header-item-der" id="btn-exposiciones">EXPOSICIONES</div>
+    </header>
+
+    <!-- SECCIÓN ABOUT (SIEMPRE VISIBLE) -->
+    <section class="about-section" id="seccion-about">
+        <div class="about-texto">
+            <p>Mateo García Menéndez (Oviedo, 2002) es un artista plástico cuya práctica parte de la observación y reflexión sobre lo cotidiano. A través de la abstracción, transforma pequeños gestos y tensiones del entorno en formas y volúmenes que buscan trascender la representación literal. Su trabajo invita a una mirada pausada sobre cómo habitamos el tiempo y el espacio, utilizando la repetición y la variación mínima como herramientas para generar nuevas lecturas sobre la relación entre el individuo y su entorno.</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE INFORMACIÓN (SIEMPRE VISIBLE) -->
+    <section class="exposiciones-section" id="seccion-exposiciones">
+        <div class="exposiciones-texto">
+            <p>LAS FORMAS DEL HÁBITO</p>
+            <p>Ayto. de Las Rozas de Madrid</p>
+            <p>24.01/26.02 2026</p>
+        </div>
+        <div class="botones-accion">
+            <a href="Mateo Garcia.pdf" target="_blank" class="btn-enlace">Catálogo</a>
+            <a href="https://www.youtube.com/watch?v=tI8DDzQQznY" target="_blank" class="btn-enlace">Vídeo</a>
+        </div>
+    </section>
+
+    <div class="contenedor-pagina">
+        <section class="pantalla-exposiciones">
+            <div class="exposiciones-scroll" id="scroll-container">
+                <div class="exposiciones-galeria">
+                    <figure class="exposicion-item" data-src="images/02/01.webp">
+                        <img src="images/02/01.webp" alt="Exposición 1">
+                    </figure>
+                    <figure class="exposicion-item" data-src="images/02/02.webp">
+                        <img src="images/02/02.webp" alt="Exposición 2">
+                    </figure>
+                    <figure class="exposicion-item" data-src="images/02/03.webp">
+                        <img src="images/02/03.webp" alt="Exposición 3">
+                    </figure>
+                    <figure class="exposicion-item" data-src="images/02/04.webp">
+                        <img src="images/02/04.webp" alt="Exposición 4">
+                    </figure>
+                    <figure class="exposicion-item" data-src="images/02/05.webp">
+                        <img src="images/02/05.webp" alt="Exposición 5">
+                    </figure>
+                    <figure class="exposicion-item" data-src="images/02/06.webp">
+                        <img src="images/02/06.webp" alt="Exposición 6">
+                    </figure>
+                    <figure class="exposicion-item" data-src="images/02/07.webp">
+                        <img src="images/02/07.webp" alt="Exposición 7">
+                    </figure>
+                    <figure class="exposicion-item" data-src="images/02/08.webp">
+                        <img src="images/02/08.webp" alt="Exposición 8">
+                    </figure>
+                    <figure class="exposicion-item" data-src="images/02/09.webp">
+                        <img src="images/02/09.webp" alt="Exposición 9">
+                    </figure>
+                    <figure class="exposicion-item" data-src="images/02/10.webp">
+                        <img src="images/02/10.webp" alt="Exposición 10">
+                    </figure>
+                    <figure class="exposicion-item" data-src="images/02/11.webp">
+                        <img src="images/02/11.webp" alt="Exposición 11">
+                    </figure>
+                    <figure class="exposicion-item" data-src="images/02/12.webp">
+                        <img src="images/02/12.webp" alt="Exposición 12">
+                    </figure>
+                    <figure class="exposicion-item" data-src="images/02/13.webp">
+                        <img src="images/02/13.webp" alt="Exposición 13">
+                    </figure>
+                    <figure class="exposicion-item" data-src="images/02/14.webp">
+                        <img src="images/02/14.webp" alt="Exposición 14">
+                    </figure>
+                    <figure class="exposicion-item" data-src="images/02/15.webp">
+                        <img src="images/02/15.webp" alt="Exposición 15">
+                    </figure>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="lightbox-contenido">
+            <img src="" alt="Imagen ampliada" id="imagen-lightbox">
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const exposiciones = document.querySelectorAll('.exposicion-item');
+            const lightbox = document.getElementById('lightbox');
+            const imagenLightbox = document.getElementById('imagen-lightbox');
+
+            const abrirLightbox = (src) => {
+                imagenLightbox.src = src;
+                lightbox.classList.add('activo');
+                lightbox.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden'; 
+            };
+
+            const cerrarLightbox = () => {
+                lightbox.classList.remove('activo');
+                lightbox.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                setTimeout(() => { 
+                    imagenLightbox.src = ''; 
+                }, 400); 
+            };
+
+            exposiciones.forEach(exposicion => {
+                exposicion.addEventListener('click', () => {
+                    if (isDragging) return;
+                    const srcAltaResolucion = exposicion.getAttribute('data-src');
+                    if (srcAltaResolucion) abrirLightbox(srcAltaResolucion);
+                });
+            });
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target !== imagenLightbox) {
+                    cerrarLightbox();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox.classList.contains('activo')) {
+                    cerrarLightbox();
+                }
+            });
+
+            const slider = document.getElementById('scroll-container');
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+            let isDragging = false;
+
+            slider.addEventListener('mousedown', (e) => {
+                isDown = true;
+                slider.classList.add('arrastrando');
+                startX = e.pageX - slider.offsetLeft;
+                scrollLeft = slider.scrollLeft;
+                isDragging = false;
+            });
+
+            slider.addEventListener('mouseleave', () => {
+                isDown = false;
+                slider.classList.remove('arrastrando');
+            });
+
+            slider.addEventListener('mouseup', () => {
+                isDown = false;
+                slider.classList.remove('arrastrando');
+            });
+
+            slider.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - slider.offsetLeft;
+                const walk = (x - startX) * 2;
+                
+                if (Math.abs(walk) > 5) {
+                    isDragging = true;
+                }
+                
+                slider.scrollLeft = scrollLeft - walk;
+            });
+            
+            slider.querySelectorAll('img').forEach(img => {
+                img.addEventListener('dragstart', (e) => e.preventDefault());
+            });
+
+            // Lógica del botón Exposiciones (mantenemos el parpadeo si se pulsa)
+            const btnHome = document.getElementById('btn-home');
+            const btnExposiciones = document.getElementById('btn-exposiciones');
+
+            btnHome.addEventListener('click', () => {
+                btnExposiciones.classList.remove('activo-btn');
+            });
+
+            btnExposiciones.addEventListener('click', () => {
+                const estaActivo = btnExposiciones.classList.contains('activo-btn');
+                btnHome.classList.remove('activo-btn');
+                
+                if (estaActivo) {
+                    btnExposiciones.classList.remove('activo-btn');
+                } else {
+                    btnExposiciones.classList.add('activo-btn');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
